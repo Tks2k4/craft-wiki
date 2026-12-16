@@ -181,7 +181,9 @@ The current site uses **Cloudflare Workers static assets** with a small Worker f
 
 The Worker name in Cloudflare must match the name in `wrangler.jsonc`. `craft.wiki` must be configured as a custom domain on the Worker in Cloudflare. The repository does not create or manage the Cloudflare account, domain, or Git connection.
 
-For the current hook-based deployment, the repository Actions variable `CLOUDFLARE_DEPLOY_HOOK` contains the Cloudflare build hook URL. `.github/workflows/deploy.yml` calls it on pushes to `main`; it can also be run using **Actions → Trigger Cloudflare deploy → Run workflow**. It needs no repository checkout or GitHub write permissions. If the hook changes, update the variable in **GitHub repository → Settings → Secrets and variables → Actions → Variables**.
+The [deploy workflow](.github/workflows/deploy.yml) calls the Cloudflare hook on pushes to `main` and from **Actions → Trigger Cloudflare deploy → Run workflow**. It reads the URL from the Actions repository secret `CLOUDFLARE_DEPLOY_HOOK`. Anyone with the URL can trigger a build, so keep it out of repository variables and logs.
+
+To rotate the hook, [create a deploy hook](https://developers.cloudflare.com/workers/ci-cd/builds/deploy-hooks/) for `main` on the `craft-wiki` Worker. Update `CLOUDFLARE_DEPLOY_HOOK` under **Settings → Secrets and variables → Actions → Secrets**. Revoke the old hook in Cloudflare. Run the workflow from `main` and confirm the new hook name appears in the Worker's build history.
 
 If Cloudflare's own Git integration also triggers production builds on every push, the hook workflow can cause an additional build. Choose the trigger arrangement that matches the Cloudflare project settings.
 

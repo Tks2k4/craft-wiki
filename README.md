@@ -6,7 +6,7 @@ Craft Wiki is the documentation site for ArtCraft Studio and the Craft Apps, pub
 
 1. Contributors edit Markdown files in this repository, either directly or through the visual editor.
 2. Astro and Starlight turn those files into a static site in `dist/`. The build also bundles the Sveltia editor into the site.
-3. A push to `main` runs a GitHub Actions workflow that calls a Cloudflare deploy hook.
+3. Cloudflare’s Git integration starts a production build on pushes to `main` and preview builds on eligible branches.
 4. Cloudflare Workers Builds checks out the repository, runs the build, and deploys the generated files as static assets. The Worker serves the public site and editor and handles Discord sign-in; it does not need a database.
 
 The [Cloudflare hook workflow](.github/workflows/deploy.yml) succeeding means Cloudflare accepted the hook request. Check the Worker's build history separately to confirm that the build and deployment succeeded.
@@ -31,7 +31,7 @@ public/admin/config.yml       GitHub backend and app collections
 scripts/prepare-cms.mjs       Copies the installed CMS bundle into public assets
 wrangler.jsonc                Cloudflare Worker configuration
 worker/index.js               Discord sign-in and the editor's GitHub route
-.github/workflows/deploy.yml   GitHub Actions deploy-hook trigger
+.github/workflows/deploy.yml   Manual production rebuild
 ```
 
 `dist/`, `.astro/`, `node_modules/`, and `public/admin/vendor/` are generated and are not committed. The editor bundle is installed from the pinned npm dependency and copied into `public/admin/vendor/` by the build; the deployed editor does not depend on a CMS CDN.
@@ -181,11 +181,11 @@ The current site uses **Cloudflare Workers static assets** with a small Worker f
 
 The Worker name in Cloudflare must match the name in `wrangler.jsonc`. `craft.wiki` must be configured as a custom domain on the Worker in Cloudflare. The repository does not create or manage the Cloudflare account, domain, or Git connection.
 
-The [deploy workflow](.github/workflows/deploy.yml) calls the Cloudflare hook on pushes to `main` and from **Actions → Trigger Cloudflare deploy → Run workflow**. It reads the URL from the Actions repository secret `CLOUDFLARE_DEPLOY_HOOK`. Anyone with the URL can trigger a build, so keep it out of repository variables and logs.
+To rebuild production manually, use **Actions → Trigger Cloudflare deploy → Run workflow**. The [workflow](.github/workflows/deploy.yml) calls a hook that always builds `main`, regardless of the selected workflow branch. It reads the URL from the Actions repository secret `CLOUDFLARE_DEPLOY_HOOK`. Anyone with the URL can trigger a build, so keep it out of repository variables and logs.
 
 To rotate the hook, [create a deploy hook](https://developers.cloudflare.com/workers/ci-cd/builds/deploy-hooks/) for `main` on the `craft-wiki` Worker. Update `CLOUDFLARE_DEPLOY_HOOK` under **Settings → Secrets and variables → Actions → Secrets**. Revoke the old hook in Cloudflare. Run the workflow from `main` and confirm the new hook name appears in the Worker's build history.
 
-If Cloudflare's own Git integration also triggers production builds on every push, the hook workflow can cause an additional build. Choose the trigger arrangement that matches the Cloudflare project settings.
+Cloudflare manages preview builds through its Git integration. Check the PR for the Cloudflare bot’s preview link. PRs from forks may have no preview.
 
 ### Troubleshooting deployments
 

@@ -1,6 +1,6 @@
 ---
 title: Set up your default new document
-description: Choose the font and styles every new WordCraft document starts with, and save a letterhead or other starting document as a template.
+description: Choose the font and styles every new WordCraft document starts with, save a letterhead as a template, and open WordCraft straight into a new document.
 parent: workflows
 sidebar:
   order: 1
@@ -14,6 +14,8 @@ You can set up WordCraft so that new documents start the way you want. There are
 | Text, a header or a logo already on the page, such as a letterhead | [A personal template](#start-from-a-document-with-content-in-it) | **File › New**, under **Personal** |
 
 A new blank document is always empty. WordCraft can't yet put your own text, header or logo into it automatically, so use a personal template for those.
+
+To skip the Start screen and go straight to your page, see [Open WordCraft ready to work](#open-wordcraft-ready-to-work).
 
 You need WordCraft 0.21.0 or newer to set default formatting. See [Install and update](/apps/wordcraft/install-update/).
 
@@ -102,12 +104,48 @@ WordCraft opens a new, untitled copy. Saving it asks for a name, so your templat
 
 To change the template later, open the `.dotx` file itself with **File › Open**, edit it and save. The folder it's in is shown in **File › Options › Advanced**, under **File locations**.
 
+## Open WordCraft ready to work
+
+WordCraft normally opens on its Start screen, where you choose what to work on. You can go straight to a new document instead.
+
+### Start with a blank document
+
+Use this if you've set your default formatting and want an empty page.
+
+1. Choose **File › Options › General**.
+2. Under **Start-up**, clear **Show the Start screen when WordCraft starts**.
+
+   ![The Start-up section of the General options, with Show the Start screen when WordCraft starts cleared and outlined](/assets/uploads/wordcraft/startup-start-screen-option.webp)
+
+The next time you open WordCraft, you get a blank document with your default formatting.
+
+![WordCraft just after it opens, on an empty document with Georgia, 11 pt already chosen](/assets/uploads/wordcraft/startup-blank-document.webp)
+
+To bring the Start screen back, tick the box again.
+
+### Start from your template
+
+WordCraft can't yet open a personal template when you click the app itself. Until it can, use a shortcut to the template. [Issue #3813](https://github.com/storytold/wordcraft/issues/3813) tracks the request.
+
+1. Find your template in File Explorer or Finder. Its folder is shown in **File › Options › Advanced**, under **File locations**.
+2. Make a shortcut to it on your desktop:
+   - **Windows 11:** right-click the template and choose **Show more options › Send to › Desktop (create shortcut)**.
+   - **Mac:** Control-click the template, choose **Make Alias**, then drag the alias to your desktop.
+3. Rename the shortcut if you like, for example to `Meeting notes`.
+
+Double-click the shortcut to open WordCraft on a new, untitled document made from your template. Your template isn't changed, and saving asks for a name.
+
+![An untitled new document with the text from a meeting notes template already on the page](/assets/uploads/wordcraft/startup-from-template.webp)
+
+Use a shortcut or alias, not a copy of the template. A copy doesn't pick up changes you make to the original later.
+
 ## If it doesn't work
 
 - **New documents still use the old font.** Repeat [step 2](#2-apply-it-to-all-new-documents) and check that **All documents based on the Normal template?** is selected.
 - **Headings still use the old font.** Change each heading style and tick **New documents based on this template**.
 - **The Font dialog has no Set As Default button, or it doesn't ask which documents to change.** Update to WordCraft 0.21.0 or newer.
 - **You named your own file `Normal.dotx` and nothing happened.** WordCraft only uses the `Normal.dotx` it creates itself. Follow the steps above instead.
+- **Your template shortcut opens another app, such as Microsoft Word.** Your computer opens `.dotx` files with that app. On Windows, right-click the template itself, choose **Open with › Choose another app**, pick WordCraft and click **Always**. On a Mac, select the template, choose **File › Get Info**, pick WordCraft under **Open with** and click **Change All…**.
 
 To undo everything, [reset to the built-in formatting](/apps/wordcraft/default-formatting/#reset-to-the-built-in-formatting). Your personal templates aren't affected.
 

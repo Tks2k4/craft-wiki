@@ -1,11 +1,11 @@
 ---
 title: Getting started
-description: Open the botanical stencil, inspect 33 closed paths and export your first SVG without connecting a cutter.
+description: Open a sample stencil and export an SVG without connecting a cutter.
 sidebar:
   order: 1
 ---
 
-## 1. Install StencilCraft
+## Install StencilCraft
 
 The quickest way to try StencilCraft is [ArtCraft Launcher](https://github.com/storytold/craft-launcher/releases/latest):
 
@@ -16,35 +16,19 @@ To download a nightly package by hand or build from source, see [Install and upd
 
 ## Open the botanical stencil
 
-1. Open [botanical-stencil.stencilcraft on GitHub](https://github.com/storytold/stencilcraft/blob/9eb57890f80e713c59907e1fc31141cadec176b0/examples/botanical-stencil.stencilcraft) and choose **Download raw file**. Keep the `.stencilcraft` extension.
-2. In StencilCraft, choose **File › Open** and select the file. Press **F** to fit the design to the window.
-3. Look for three flowers and six diamonds. Each flower has eight petals and a circular centre. The top bar should show **33 objects**.
+[Download the botanical stencil](https://github.com/storytold/stencilcraft/blob/9eb57890f80e713c59907e1fc31141cadec176b0/examples/botanical-stencil.stencilcraft) using **Download raw file** on GitHub. Open the `.stencilcraft` file with **File › Open** and press **F** to fit it to the window.
 
-If you see 37 objects and diagonal lines, you have an earlier copy. Download the current example before continuing.
+Expand the scissors row in **Operations** to see the shapes assigned to the cut. Use **Geometry** to select an individual shape on the canvas.
 
-## Inspect the design
+## Export an SVG
 
-In **Geometry**, expand **Layer 0** to find individual shapes. Select a petal to see which outline it controls. **Transform** provides alignment and rotation controls.
+1. Choose **Make**, then select **Design only**. You don't need a cutter connected.
+2. Check the sheet size and that the export includes all 33 visible paths.
+3. Choose **Export SVG**. Open the exported file to check its size and outlines before using it with your cutter.
 
-In **Operations**, expand the row with the scissors icon. All 33 shapes belong to one cut operation. An object can be visible on the canvas without belonging to an output operation, so check both panels when preparing your own designs.
+![Make in Design only mode, showing the sheet size, path count and export buttons.](/assets/uploads/stencilcraft/botanical-make.png)
 
-Leave **Kerf** at **0 mm** for this exercise. For a project that needs compensation, enter the measured width and choose **Preview Kerf** to inspect the offset.
-
-## Check the output in Make
-
-Choose **Make →** at the top right. With **Design only** selected, the Make panel shows a **480 × 420 mm** sheet and the message **Export includes 33 of 33 visible paths**.
-
-![The Make panel in Design only mode shows 33 of 33 visible paths, the sheet dimensions and the Export SVG and Export DXF buttons.](/assets/uploads/stencilcraft/botanical-make.png)
-
-The number confirms which paths are included. It cannot tell you whether two lines cross. Zoom in on the lower flower and check that the petals are separate and no other line runs through them.
-
-## Export your first SVG
-
-1. In **Make**, choose **Export SVG** and save the file under a new name.
-2. Open the SVG in your target application and check the dimensions and outlines. The sheet includes margins around the artwork.
-3. Choose **← Design** to return to editing. Use **File › Save As** to keep a separate editable copy of the project.
-
-For your own artwork, use the shape tools on the left or **File › Import**. The [example folder](https://github.com/storytold/stencilcraft/tree/main/examples) also includes a starter document, a frame and a poster.
+Use **File › Save As** if you want to keep an editable copy of your project. To start your own design, draw with the toolbar or use **File › Import**.
 
 ## Next steps
 

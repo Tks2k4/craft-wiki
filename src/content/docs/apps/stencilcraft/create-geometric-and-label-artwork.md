@@ -26,8 +26,6 @@ Use the mouse wheel or the canvas zoom control to see the whole composition when
 
 ![StencilCraft displaying the original teal, jade, ivory and gold rosette, with repeated petals around a circular centre.](/assets/uploads/stencilcraft/art-deco-rosette.png)
 
-To inspect the example, download the [rosette project](https://github.com/storytold/stencilcraft/blob/main/examples/editor-rosette.stencilcraft) with **Download raw file**, open it with **File › Open** and press **F**. Expand **Layer 0** in **Geometry** to inspect its 53 objects. Compare the colours on the canvas with the four named rows in **Operations**. Expand the first row to check its contents before planning separate passes. Return to your saved blank project before drawing.
-
 ### 1. Establish the centre and background
 
 - Choose the ellipse tool and draw a large circle near the middle of the page.
@@ -58,13 +56,13 @@ In the **Geometry** panel, select related shapes and use **Group selection** to 
 
 Save, close and reopen your project. Verify that the individual shapes remain selectable and that the colours and arrangement are unchanged.
 
+[View the original editable rosette project on GitHub](https://github.com/storytold/stencilcraft/blob/main/examples/editor-rosette.stencilcraft).
+
 ## Exercise 2: Fresh Herbs label
 
 Choose **File › New** to start a separate blank document, then use **File › Save As** to give the new project its own name, such as `fresh-herbs.stencilcraft`. Keep the rosette project unchanged.
 
 ![StencilCraft displaying the original Fresh Herbs label, with cream lettering, gold borders, a forest-green base and sage-green decorative leaves.](/assets/uploads/stencilcraft/fresh-herbs-label.png)
-
-To inspect the example, download the [label project](https://github.com/storytold/stencilcraft/blob/main/examples/editor-herbs-label.stencilcraft) with **Download raw file** and open it with **File › Open**. It has 16 objects. Select a letter and use **Geometry** to find the corresponding object. Open **Fill Color** to inspect its colour. Reopen your blank label project before drawing.
 
 ### 1. Draw the label face
 
@@ -95,6 +93,8 @@ Use the **Geometry** panel to group related pieces: the base, borders, lettering
 
 Save and reopen the project. Select the lettering again and verify you can still edit the text.
 
+[View the original editable Fresh Herbs label on GitHub](https://github.com/storytold/stencilcraft/blob/main/examples/editor-herbs-label.stencilcraft).
+
 ## Review your artwork
 
 Before sharing your native project or a visual preview, check:
@@ -106,10 +106,8 @@ Before sharing your native project or a visual preview, check:
 
 Try applying the same techniques to a geometric badge, botanical illustration or personalized label. Changing the palette and repeating different shapes can produce a completely different design with the same tools.
 
-:::note[Check the passes before cutting]
-Both sample files put all their objects in the first operation. The other three colour names are empty passes. For a multi-colour job, expand the first row in **Operations** and drag each member row onto its intended operation without holding any keys. Holding **Shift** adds a second membership. Check both rows to avoid running a shape twice. For a single-operation example, try the [botanical stencil](/apps/stencilcraft/getting-started/#open-the-botanical-stencil).
-:::
+These exercises are for drawing, not cutting. Canvas colors don't assign shapes to passes. Check **Operations** before using either example as a cutter job.
 
 ## Image credits
 
-The screenshots show the original [rosette](https://github.com/storytold/stencilcraft/blob/main/examples/editor-rosette.stencilcraft) and [Fresh Herbs label](https://github.com/storytold/stencilcraft/blob/main/examples/editor-herbs-label.stencilcraft) opened in the default Linux workspace. The projects and captures are credited to StencilCraft contributors under MIT OR Apache-2.0 in the [asset register](https://github.com/storytold/stencilcraft/blob/main/ASSETS.md).
+Both screenshots are original StencilCraft contributor artwork from the [Made in StencilCraft gallery](https://github.com/storytold/stencilcraft#made-in-stencilcraft), licensed MIT OR Apache-2.0 as documented in the project's [asset attribution](https://github.com/storytold/stencilcraft/blob/main/ASSETS.md). They show the original saved and reopened projects, not simulated interface images.

@@ -13,7 +13,7 @@ StencilCraft is in active development and does not have a stable release yet. De
 
 ![Three flowers and six diamonds in the dark StencilCraft workspace. The right dock shows Geometry, Operations and Transform.](/assets/uploads/stencilcraft/hero.webp)
 
-[Open the botanical stencil walkthrough](/apps/stencilcraft/getting-started/#open-the-botanical-stencil) to inspect the 33 paths and export an SVG without connecting a machine.
+[Try your first SVG export](/apps/stencilcraft/getting-started/#open-the-botanical-stencil), no cutter required.
 
 ## What it does
 

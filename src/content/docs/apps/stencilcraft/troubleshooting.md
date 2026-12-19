@@ -27,12 +27,7 @@ As a workaround, convert text to paths and flatten masks or filters in your vect
 
 ## Unexpected lines in a cut
 
-1. Save a working copy with **File › Save As**.
-2. Expand each row in **Operations**. Use the eye icon to isolate a pass and locate the line. Check for open strokes, duplicate shapes and engraving paths.
-3. Remove unwanted geometry from the working copy. A green line labelled **Engrave** can still produce a blade movement in a cutter job.
-4. Restore visibility for every intended pass. Save the edited copy, reopen **Make** and check the included path count. When you [inspect the dry run](/apps/stencilcraft/workflows/#check-a-cutter-job-without-sending-it), pass the edited file to `--in`, for example `--in "my-stencil.stencilcraft"`.
-
-The [current botanical example](https://github.com/storytold/stencilcraft/blob/9eb57890f80e713c59907e1fc31141cadec176b0/examples/botanical-stencil.stencilcraft) has one operation with 33 closed paths. The earlier 37-object example included four open engraving lines. Two crossed the top petal of the lower flower.
+Save a copy, then expand **Operations** and look for duplicates, open paths, or paths assigned to the wrong pass. An **Engrave** label doesn't change the tool loaded in a cutter. Remove unwanted paths from the copy and check the output again before retrying.
 
 ## Cutters and hardware transport
 

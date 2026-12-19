@@ -15,43 +15,18 @@ StencilCraft has not cut a stable release yet. Signed nightly **Developer Builds
 
 Download it from its [latest release](https://github.com/storytold/craft-launcher/releases/latest), switch to **Developer Builds** (nightlies), and press **Install** on StencilCraft's card.
 
-## By hand
+## Download a nightly
 
-All builds are listed on StencilCraft's [GitHub Releases](https://github.com/storytold/stencilcraft/releases) page. In the file names below, `<ver>` is the version tag without the leading `v`. `SHA256SUMS.txt` lists a SHA-256 checksum for every file.
+Choose a build on [GitHub Releases](https://github.com/storytold/stencilcraft/releases). The files available can vary by build.
 
-The assets vary by build. The [December 19 nightly](https://github.com/storytold/stencilcraft/releases/tag/v0.1.0-nightly.20261219.50427382449.1.gb6ba5e4bf550) uses the names below. If you need `stencilcraft-cli` and your package only includes the editor, [build the CLI from source](#build-from-source).
-
-### Windows
-
-Download `stencilcraft-<ver>-windows-x86_64-nightly.zip` for a 64-bit Intel or AMD PC. Extract the whole archive, then run `stencilcraft.exe` from the extracted folder.
-
-### macOS
-
-Choose **Apple menu › About This Mac** to check your processor. Download the matching ZIP, unzip it and drag the app into **Applications**.
-
-| Mac | Nightly archive |
+| Platform | What to download |
 | --- | --- |
-| Apple silicon (M series) | `stencilcraft-<ver>-macos-aarch64-nightly.zip` |
-| Intel | `stencilcraft-<ver>-macos-x86_64-nightly.zip` |
+| Windows (64-bit Intel or AMD) | Choose the Windows x86-64 ZIP. Extract it and run `stencilcraft.exe`. |
+| macOS | Choose the Apple silicon (`aarch64`) or Intel (`x86_64`) ZIP. Unzip it and drag **StencilCraft** to **Applications**. |
+| Linux | Look for your architecture (`x86_64` or `aarch64`) and a package for your distribution, such as a Flatpak, `.deb`, or `.rpm`. |
+| FreeBSD 15.1 or later | Choose the native `.pkg` or tarball for `x86_64` or `aarch64`. |
 
-### Linux
-
-| Format                  | File                                            | Notes                                         |
-|-------------------------|-------------------------------------------------|-----------------------------------------------|
-| AppImage                | `stencilcraft-<ver>-linux-x86_64.AppImage`      | Runs on most distributions; no install needed |
-| Flatpak                 | `stencilcraft-<ver>-linux-x86_64.flatpak`       | Install with `flatpak install --user <file>`  |
-| Debian, Ubuntu          | `stencilcraft-<ver>-linux-x86_64.deb`           | Install with `sudo apt install ./<file>`      |
-| Fedora, RHEL, openSUSE  | `stencilcraft-<ver>-linux-x86_64.rpm`           | Install with `sudo dnf install ./<file>`      |
-| Arch Linux              | `stencilcraft-<ver>-linux-x86_64.pkg.tar.zst`   | Install with `sudo pacman -U <file>`          |
-| Tarball                 | `stencilcraft-<ver>-linux-x86_64-nightly.tar.gz`        | Unpack anywhere                               |
-
-On ARM64, look for `aarch64` in the package name.
-
-### FreeBSD
-
-FreeBSD 15.1 or later is required. FreeBSD 14.x is not supported.
-
-Download `stencilcraft-<ver>-freebsd-x86_64.tar.gz` (or `freebsd-aarch64` for ARM64) and unpack it.
+Check your download against `SHA256SUMS.txt` when the release provides it.
 
 ## Build from source
 
@@ -81,7 +56,7 @@ The binary is in `target/release/` under the repository directory. Run it from t
 
 Use the same installation method when updating.
 
-For a source build, open the existing checkout. On a clean `main` branch, run `git pull --ff-only` and then `cargo build --release --locked -p stencilcraft -p stencilcraft-cli`. This refreshes both binaries in `target/release/`. For a CLI-only installation, use `cargo build --release --locked -p stencilcraft-cli` after pulling. If you copied a binary elsewhere, replace that copy too.
+For a source build, run `git pull --ff-only` on a clean `main` branch, then repeat the editor or CLI build above.
 
 - **ArtCraft Launcher**: notifies you when a new build is out and updates StencilCraft in place.
 - **macOS app, `.deb`, `.rpm`, Arch package**: install the newer package over the existing one.
@@ -89,7 +64,7 @@ For a source build, open the existing checkout. On a clean `main` branch, run `g
 
 ## Uninstall
 
-- **Windows**: open **Settings › Apps**, find StencilCraft and choose **Uninstall**. For the portable zip, delete its folder.
+- **Windows**: delete the extracted nightly folder.
 - **macOS**: move **StencilCraft** from **Applications** to the Trash.
 - **Linux**: remove the package with your package manager, run `flatpak uninstall ai.storyteller.stencilcraft` for the Flatpak, or delete the AppImage or unpacked tarball.
 

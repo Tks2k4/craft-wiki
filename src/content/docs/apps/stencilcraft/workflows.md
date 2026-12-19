@@ -9,36 +9,19 @@ On a Mac, use **⌘** in place of **Ctrl** in keyboard shortcuts.
 
 ## Design and Make
 
-Use **Design** to edit artwork and **Make** to review output. For a first run, follow the [botanical stencil walkthrough](/apps/stencilcraft/getting-started/#open-the-botanical-stencil).
+Use **Design** to edit the artwork and **Make** to check the sheet and output. On the canvas, a shape can be visible without being assigned to a machine operation. Expand the rows in **Operations** to see what each pass contains.
 
-| What you want to check | Where to look |
-| --- | --- |
-| Which shapes belong together? | Expand a layer or group in **Geometry**. |
-| Which paths will run on a pass? | Expand the pass in **Operations**. Check its members and visibility. |
-| Does the sheet fit? | Open **Make** and compare the sheet dimensions with your material and machine limits. |
-| Can I export without a machine? | Choose **Design only** in **Make**, then **Export SVG** or **Export DXF**. |
+For SVG or DXF without selecting a cutter, use **Design only** in **Make**. The [first project](/apps/stencilcraft/getting-started/#open-the-botanical-stencil) walks through an SVG export.
 
-## Check a cutter job without sending it
+## Preview a cutter job
 
-If you [built the CLI](/apps/stencilcraft/install-update/#build-from-source), download the [33-path example](/apps/stencilcraft/getting-started/#open-the-botanical-stencil). From the StencilCraft repository, run the following command with the path to your download.
+If you have the [CLI](/apps/stencilcraft/install-update/#build-from-source) on your PATH, you can preview the machine commands without sending a job:
 
-```bash
-./target/release/stencilcraft-cli cut --in "$HOME/Downloads/botanical-stencil.stencilcraft"
+```sh
+stencilcraft-cli cut --in "my-stencil.stencilcraft"
 ```
 
-In PowerShell, use `.\target\release\stencilcraft-cli.exe cut --in "$HOME\Downloads\botanical-stencil.stencilcraft"`. Adjust the file path if you saved the example elsewhere.
-
-If the CLI is on your `PATH`, you can instead run the following from the folder containing the downloaded file.
-
-```bash
-stencilcraft-cli cut --in botanical-stencil.stencilcraft
-```
-
-Without `--device`, the command prints a dry-run transcript. Check the model, media, pass count and cut area at the top. With the default CAMEO 4 Pro profile, the botanical artwork spans about **360 × 332 mm** inside its larger sheet. A different profile or a modified document can change the result.
-
-:::caution[Check every pass]
-An engraving operation can still contribute tool movements to a blade job. Its name and colour do not change the loaded tool. For a cut-only export, remove unwanted paths from a copy, then repeat the preview and dry run. See [Unexpected lines in a cut](/apps/stencilcraft/troubleshooting/#unexpected-lines-in-a-cut).
-:::
+Replace the example filename with your project. With no `--device` option this is a dry run. Check the selected model and the passes before proceeding.
 
 ## Kerf compensation
 

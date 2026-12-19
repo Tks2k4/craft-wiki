@@ -26,7 +26,7 @@ Use the mouse wheel or the canvas zoom control to see the whole composition when
 
 ![StencilCraft displaying the original teal, jade, ivory and gold rosette, with repeated petals around a circular centre.](/assets/uploads/stencilcraft/art-deco-rosette.png)
 
-Open the saved rosette and press **F**. Expand **Layer 0** in **Geometry** to inspect its 53 objects. Compare the colours on the canvas with the four named rows in **Operations**. Expand the first row to check its contents before planning separate passes.
+To inspect the example, download the [rosette project](https://github.com/storytold/stencilcraft/blob/main/examples/editor-rosette.stencilcraft) with **Download raw file**, open it with **File › Open** and press **F**. Expand **Layer 0** in **Geometry** to inspect its 53 objects. Compare the colours on the canvas with the four named rows in **Operations**. Expand the first row to check its contents before planning separate passes. Return to your saved blank project before drawing.
 
 ### 1. Establish the centre and background
 
@@ -58,15 +58,13 @@ In the **Geometry** panel, select related shapes and use **Group selection** to 
 
 Save, close and reopen your project. Verify that the individual shapes remain selectable and that the colours and arrangement are unchanged.
 
-[View the original editable rosette project on GitHub](https://github.com/storytold/stencilcraft/blob/main/examples/editor-rosette.stencilcraft).
-
 ## Exercise 2: Fresh Herbs label
 
 Choose **File › New** to start a separate blank document, then use **File › Save As** to give the new project its own name, such as `fresh-herbs.stencilcraft`. Keep the rosette project unchanged.
 
 ![StencilCraft displaying the original Fresh Herbs label, with cream lettering, gold borders, a forest-green base and sage-green decorative leaves.](/assets/uploads/stencilcraft/fresh-herbs-label.png)
 
-The saved label has 16 objects. Select a letter and use **Geometry** to find the corresponding object. Open **Fill Color** to inspect its colour.
+To inspect the example, download the [label project](https://github.com/storytold/stencilcraft/blob/main/examples/editor-herbs-label.stencilcraft) with **Download raw file** and open it with **File › Open**. It has 16 objects. Select a letter and use **Geometry** to find the corresponding object. Open **Fill Color** to inspect its colour. Reopen your blank label project before drawing.
 
 ### 1. Draw the label face
 
@@ -96,8 +94,6 @@ Keep the text editable so you can change the label later. If the words are too c
 Use the **Geometry** panel to group related pieces: the base, borders, lettering and leaves. Check the result at reduced zoom: the label should read clearly, the two clusters should balance each other, and the outer border should not be obscured.
 
 Save and reopen the project. Select the lettering again and verify you can still edit the text.
-
-[View the original editable Fresh Herbs label on GitHub](https://github.com/storytold/stencilcraft/blob/main/examples/editor-herbs-label.stencilcraft).
 
 ## Review your artwork
 

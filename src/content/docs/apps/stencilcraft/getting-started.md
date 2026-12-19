@@ -16,7 +16,7 @@ To download a nightly package by hand or build from source, see [Install and upd
 
 ## Open the botanical stencil
 
-1. Open [botanical-stencil.stencilcraft on GitHub](https://github.com/storytold/stencilcraft/blob/main/examples/botanical-stencil.stencilcraft) and choose **Download raw file**. Keep the `.stencilcraft` extension.
+1. Open [botanical-stencil.stencilcraft on GitHub](https://github.com/storytold/stencilcraft/blob/9eb57890f80e713c59907e1fc31141cadec176b0/examples/botanical-stencil.stencilcraft) and choose **Download raw file**. Keep the `.stencilcraft` extension.
 2. In StencilCraft, choose **File › Open** and select the file. Press **F** to fit the design to the window.
 3. Look for three flowers and six diamonds. Each flower has eight petals and a circular centre. The top bar should show **33 objects**.
 

@@ -20,7 +20,13 @@ Use **Design** to edit artwork and **Make** to review output. For a first run, f
 
 ## Check a cutter job without sending it
 
-With the [command-line tool](/apps/stencilcraft/install-update/#build-from-source) installed, run this from the folder containing the downloaded example.
+If you [built the CLI](/apps/stencilcraft/install-update/#build-from-source), run this command from the StencilCraft repository using its copy of the example.
+
+```bash
+./target/release/stencilcraft-cli cut --in examples/botanical-stencil.stencilcraft
+```
+
+On Windows, use `.\target\release\stencilcraft-cli.exe` as the executable. If the CLI is on your `PATH`, you can instead run the following from the folder containing the downloaded file.
 
 ```bash
 stencilcraft-cli cut --in botanical-stencil.stencilcraft

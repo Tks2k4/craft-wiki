@@ -17,7 +17,7 @@ Download it from its [latest release](https://github.com/storytold/craft-launche
 
 ## By hand
 
-All builds are listed on StencilCraft's [GitHub Releases](https://github.com/storytold/stencilcraft/releases) page. In the file names below, `<ver>` is the release or nightly version tag. `SHA256SUMS.txt` lists a SHA-256 checksum for every file.
+All builds are listed on StencilCraft's [GitHub Releases](https://github.com/storytold/stencilcraft/releases) page. In the file names below, `<ver>` is the version tag without the leading `v`. `SHA256SUMS.txt` lists a SHA-256 checksum for every file.
 
 The assets vary by build. The [December 19 nightly](https://github.com/storytold/stencilcraft/releases/tag/v0.1.0-nightly.20261219.50427382449.1.gb6ba5e4bf550) uses the names below. If you need `stencilcraft-cli` and your package only includes the editor, [build the CLI from source](#build-from-source).
 
@@ -68,6 +68,8 @@ To build the headless CLI as well:
 ```bash
 cargo build --release --locked -p stencilcraft-cli
 ```
+
+The binary is in `target/release/` under the repository directory. Run it from there or add that directory to your shell’s `PATH`. On Windows the executable is `stencilcraft-cli.exe`.
 
 ## Update
 

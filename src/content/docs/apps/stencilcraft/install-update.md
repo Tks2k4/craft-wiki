@@ -55,7 +55,13 @@ Download `stencilcraft-<ver>-freebsd-x86_64.tar.gz` (or `freebsd-aarch64` for AR
 
 ## Build from source
 
-StencilCraft builds with Rust 1.95 or newer:
+StencilCraft builds with Rust 1.95 or newer. The Linux desktop build also needs graphics and D-Bus development headers. On Debian or Ubuntu, install them before building the editor.
+
+```bash
+sudo apt install pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libdbus-1-dev
+```
+
+Clone the repository and run the editor.
 
 ```bash
 git clone https://github.com/storytold/stencilcraft.git
@@ -75,7 +81,7 @@ The binary is in `target/release/` under the repository directory. Run it from t
 
 Use the same installation method when updating.
 
-For a source build, open the existing checkout. On a clean `main` branch, run `git pull --ff-only` and then `cargo build --release --locked -p stencilcraft -p stencilcraft-cli`. This refreshes both binaries in `target/release/`. If you copied a binary elsewhere, replace that copy too.
+For a source build, open the existing checkout. On a clean `main` branch, run `git pull --ff-only` and then `cargo build --release --locked -p stencilcraft -p stencilcraft-cli`. This refreshes both binaries in `target/release/`. For a CLI-only installation, use `cargo build --release --locked -p stencilcraft-cli` after pulling. If you copied a binary elsewhere, replace that copy too.
 
 - **ArtCraft Launcher**: notifies you when a new build is out and updates StencilCraft in place.
 - **macOS app, `.deb`, `.rpm`, Arch package**: install the newer package over the existing one.

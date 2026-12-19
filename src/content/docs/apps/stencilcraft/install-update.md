@@ -19,23 +19,20 @@ Download it from its [latest release](https://github.com/storytold/craft-launche
 
 All builds are listed on StencilCraft's [GitHub Releases](https://github.com/storytold/stencilcraft/releases) page. In the file names below, `<ver>` is the release or nightly version tag. `SHA256SUMS.txt` lists a SHA-256 checksum for every file.
 
-Desktop packages include the command-line tool, `stencilcraft-cli`, alongside the app. On macOS, `stencilcraft-cli` is a separate download.
+The assets vary by build. The [December 19 nightly](https://github.com/storytold/stencilcraft/releases/tag/v0.1.0-nightly.20261219.50427382449.1.gb6ba5e4bf550) uses the names below. If you need `stencilcraft-cli` and your package only includes the editor, [build the CLI from source](#build-from-source).
 
 ### Windows
 
-| Your PC                         | Installer                               | Portable                                         |
-|---------------------------------|-----------------------------------------|--------------------------------------------------|
-| Most PCs (64-bit Intel or AMD)  | `stencilcraft-<ver>-windows-x64.msi`    | `stencilcraft-<ver>-windows-x64-portable.zip`    |
-| ARM PCs, such as Snapdragon     | `stencilcraft-<ver>-windows-arm64.msi`  | `stencilcraft-<ver>-windows-arm64-portable.zip`  |
-| 32-bit Windows                  | `stencilcraft-<ver>-windows-x86.msi`    | `stencilcraft-<ver>-windows-x86-portable.zip`    |
-
-The `.msi` installer installs StencilCraft and adds it to the Start menu. The portable `.zip` needs no installation: unpack it and run `stencilcraft.exe`.
+Download `stencilcraft-<ver>-windows-x86_64-nightly.zip` for a 64-bit Intel or AMD PC. Extract the whole archive, then run `stencilcraft.exe` from the extracted folder.
 
 ### macOS
 
-Download `stencilcraft-<ver>-macos-universal.dmg`, open it, and drag **StencilCraft** to **Applications**. It runs natively on Apple silicon and Intel Macs.
+Choose **Apple menu › About This Mac** to check your processor. Download the matching ZIP, unzip it and drag the app into **Applications**.
 
-The command-line tool is `stencilcraft-cli-<ver>-macos-universal.zip`.
+| Mac | Nightly archive |
+| --- | --- |
+| Apple silicon (M series) | `stencilcraft-<ver>-macos-aarch64-nightly.zip` |
+| Intel | `stencilcraft-<ver>-macos-x86_64-nightly.zip` |
 
 ### Linux
 
@@ -46,9 +43,9 @@ The command-line tool is `stencilcraft-cli-<ver>-macos-universal.zip`.
 | Debian, Ubuntu          | `stencilcraft-<ver>-linux-x86_64.deb`           | Install with `sudo apt install ./<file>`      |
 | Fedora, RHEL, openSUSE  | `stencilcraft-<ver>-linux-x86_64.rpm`           | Install with `sudo dnf install ./<file>`      |
 | Arch Linux              | `stencilcraft-<ver>-linux-x86_64.pkg.tar.zst`   | Install with `sudo pacman -U <file>`          |
-| Tarball                 | `stencilcraft-<ver>-linux-x86_64.tar.gz`        | Unpack anywhere                               |
+| Tarball                 | `stencilcraft-<ver>-linux-x86_64-nightly.tar.gz`        | Unpack anywhere                               |
 
-ARM64 builds (`aarch64` in place of `x86_64`) are also published, along with RISC-V (`riscv64`) packages.
+On ARM64, look for `aarch64` in the package name.
 
 ### FreeBSD
 
@@ -74,10 +71,10 @@ cargo build --release --locked -p stencilcraft-cli
 
 ## Update
 
-StencilCraft does not check for updates itself.
+Use the same installation method when updating.
 
 - **ArtCraft Launcher**: notifies you when a new build is out and updates StencilCraft in place.
-- **Installer, DMG, `.deb`, `.rpm`, Arch package**: install the newer package over the existing one.
+- **macOS app, `.deb`, `.rpm`, Arch package**: install the newer package over the existing one.
 - **AppImage, Flatpak, tarball, portable zip**: download the new build and replace the old one.
 
 ## Uninstall

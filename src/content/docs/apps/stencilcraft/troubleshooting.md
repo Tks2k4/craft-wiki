@@ -25,18 +25,24 @@ StencilCraft handles common SVG paths, basic shapes, groups, transforms and styl
 
 As a workaround, convert text to paths and flatten masks or filters in your vector editor (such as [VectorCraft](/apps/vectorcraft/overview/)) before importing the SVG into StencilCraft.
 
+## Unexpected lines in a cut
+
+1. Save a working copy with **File › Save As**.
+2. Expand each row in **Operations**. Use the eye icon to isolate a pass and locate the line. Check for open strokes, duplicate shapes and engraving paths.
+3. Remove unwanted geometry from the working copy. A green line labelled **Engrave** can still produce a blade movement in a cutter job.
+4. Reopen **Make**, check the included path count, then [inspect the dry run](/apps/stencilcraft/workflows/#check-a-cutter-job-without-sending-it).
+
+The [current botanical example](https://github.com/storytold/stencilcraft/blob/main/examples/botanical-stencil.stencilcraft) has one operation with 33 closed paths. The earlier 37-object example included four open engraving lines. Two crossed the top petal of the lower flower.
+
 ## Cutters and hardware transport
 
-The **Make** view and `stencilcraft-cli cut` support documented device command streams and live dry-runs today. Direct hardware transports beyond dry-run and opt-in serial (such as USB bulk and Bluetooth) are still under development. Until your machine's direct transport is supported, export **SVG**, **DXF** or **G-code** and send that file with your machine's controller.
+Choose **Design only** in **Make** to export an SVG or DXF without connecting a device. Direct USB, serial and Bluetooth support depends on the build, operating system and machine. Check the [machine and transport notes](https://github.com/storytold/stencilcraft/blob/main/docs/machine.md) for your exact model.
+
+If a connection drops during a job, check the cutter and material before retrying. A missing reply does not establish how much of the job the cutter received. Retrying the entire job can repeat completed cuts.
 
 ## Current limitations
 
-StencilCraft is in active early development. A few notable items are still on the roadmap:
-
-- Interactive on-canvas node editing gestures (the underlying path editing commands already work via `stencilcraft-cli` and MCP).
-- Automatic stencil bridge generation (to keep inner counters attached) and overlap merging of tiled sheets.
-- Automatic optical sensor alignment for print-and-cut (printable registration marks are supported).
-- WebAssembly browser builds.
+The editor supports on-canvas node editing, and a browser preview exists. Some editing gestures and browser file workflows are still in development. Check small enclosed areas manually for bridges and plan for manual alignment when using registration marks.
 
 See [ROADMAP.md](https://github.com/storytold/stencilcraft/blob/main/ROADMAP.md) and [docs/gaps.md](https://github.com/storytold/stencilcraft/blob/main/docs/gaps.md) in the repository for current progress.
 

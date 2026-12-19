@@ -26,6 +26,8 @@ Use the mouse wheel or the canvas zoom control to see the whole composition when
 
 ![StencilCraft displaying the original teal, jade, ivory and gold rosette, with repeated petals around a circular centre.](/assets/uploads/stencilcraft/art-deco-rosette.png)
 
+Open the saved rosette and press **F**. Expand **Layer 0** in **Geometry** to inspect its 53 objects. Compare the colours on the canvas with the four named rows in **Operations**. Expand the first row to check its contents before planning separate passes.
+
 ### 1. Establish the centre and background
 
 - Choose the ellipse tool and draw a large circle near the middle of the page.
@@ -63,6 +65,8 @@ Save, close and reopen your project. Verify that the individual shapes remain se
 Choose **File › New** to start a separate blank document, then use **File › Save As** to give the new project its own name, such as `fresh-herbs.stencilcraft`. Keep the rosette project unchanged.
 
 ![StencilCraft displaying the original Fresh Herbs label, with cream lettering, gold borders, a forest-green base and sage-green decorative leaves.](/assets/uploads/stencilcraft/fresh-herbs-label.png)
+
+The saved label has 16 objects. Select a letter and use **Geometry** to find the corresponding object. Open **Fill Color** to inspect its colour.
 
 ### 1. Draw the label face
 
@@ -106,8 +110,10 @@ Before sharing your native project or a visual preview, check:
 
 Try applying the same techniques to a geometric badge, botanical illustration or personalized label. Changing the palette and repeating different shapes can produce a completely different design with the same tools.
 
-These tutorials cover editable artwork and visual composition only. The screenshots are reference images, not fabrication previews.
+:::note[Check the passes before cutting]
+Both sample files put all their objects in the first operation. The other three colour names are empty passes. For a multi-colour job, assign the shapes to the intended operations and check each pass before making the design. For a single-operation example, try the [botanical stencil](/apps/stencilcraft/getting-started/#open-the-botanical-stencil).
+:::
 
 ## Image credits
 
-Both screenshots are original StencilCraft contributor artwork from the [Made in StencilCraft gallery](https://github.com/storytold/stencilcraft#made-in-stencilcraft), licensed MIT OR Apache-2.0 as documented in the project's [asset attribution](https://github.com/storytold/stencilcraft/blob/main/ASSETS.md). They show the original saved and reopened projects, not simulated interface images. The screenshots predate the Geometry panel update; current builds organise groups and individual shapes in Geometry rather than the old Layers and Objects sections.
+The screenshots show the original [rosette](https://github.com/storytold/stencilcraft/blob/main/examples/editor-rosette.stencilcraft) and [Fresh Herbs label](https://github.com/storytold/stencilcraft/blob/main/examples/editor-herbs-label.stencilcraft) opened in the default Linux workspace. The projects and captures are credited to StencilCraft contributors under MIT OR Apache-2.0 in the [asset register](https://github.com/storytold/stencilcraft/blob/main/ASSETS.md).

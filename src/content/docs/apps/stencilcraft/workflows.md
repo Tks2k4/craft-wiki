@@ -9,10 +9,28 @@ On a Mac, use **⌘** in place of **Ctrl** in keyboard shortcuts.
 
 ## Design and Make
 
-StencilCraft splits work into two stages:
+Use **Design** to edit artwork and **Make** to review output. For a first run, follow the [botanical stencil walkthrough](/apps/stencilcraft/getting-started/#open-the-botanical-stencil).
 
-- **Design**: import vectors or raster images, draw and arrange shapes, run Pathfinder booleans, replicate patterns, edit paths and preview kerf offsets.
-- **Make**: review cut operations and run a live dry-run of the machine command stream before exporting or sending a job to a cutter.
+| What you want to check | Where to look |
+| --- | --- |
+| Which shapes belong together? | Expand a layer or group in **Geometry**. |
+| Which paths will run on a pass? | Expand the pass in **Operations**. Check its members and visibility. |
+| Does the sheet fit? | Open **Make** and compare the sheet dimensions with your material and machine limits. |
+| Can I export without a machine? | Choose **Design only** in **Make**, then **Export SVG** or **Export DXF**. |
+
+## Check a cutter job without sending it
+
+With the [command-line tool](/apps/stencilcraft/install-update/#build-from-source) installed, run this from the folder containing the downloaded example.
+
+```bash
+stencilcraft-cli cut --in botanical-stencil.stencilcraft
+```
+
+Without `--device`, the command prints a dry-run transcript. Check the model, media, pass count and cut area at the top. With the default CAMEO 4 Pro profile, the botanical artwork spans about **360 × 332 mm** inside its larger sheet. A different profile or a modified document can change the result.
+
+:::caution[Check every pass]
+An engraving operation can still contribute tool movements to a blade job. Its name and colour do not change the loaded tool. For a cut-only export, remove unwanted paths from a copy, then repeat the preview and dry run. See [Unexpected lines in a cut](/apps/stencilcraft/troubleshooting/#unexpected-lines-in-a-cut).
+:::
 
 ## Kerf compensation
 
@@ -22,7 +40,7 @@ Cutters and lasers remove a thin strip of material (the kerf) along every path. 
 - **Round** joins roll smoothly around outside corners.
 - **Bevel** joins clip sharp outside corners cleanly.
 
-Toggle **Kerf preview** in the desktop app to inspect the compensated geometry before exporting, or apply kerf headlessly with `stencilcraft-cli run --apply-kerf <mm>`.
+Choose **Preview Kerf** in the desktop app to inspect the compensated geometry before exporting, or apply kerf headlessly with `stencilcraft-cli run --apply-kerf <mm>`.
 
 ## Sheet tiling
 

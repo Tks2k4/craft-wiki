@@ -106,8 +106,8 @@ Before sharing your native project or a visual preview, check:
 
 Try applying the same techniques to a geometric badge, botanical illustration or personalized label. Changing the palette and repeating different shapes can produce a completely different design with the same tools.
 
-These tutorials cover editable artwork and visual composition only. The screenshots are reference images, not fabrication previews.
+These exercises are for drawing, not cutting. Canvas colors don't assign shapes to passes. Check **Operations** before using either example as a cutter job.
 
 ## Image credits
 
-Both screenshots are original StencilCraft contributor artwork from the [Made in StencilCraft gallery](https://github.com/storytold/stencilcraft#made-in-stencilcraft), licensed MIT OR Apache-2.0 as documented in the project's [asset attribution](https://github.com/storytold/stencilcraft/blob/main/ASSETS.md). They show the original saved and reopened projects, not simulated interface images. The screenshots predate the Geometry panel update; current builds organise groups and individual shapes in Geometry rather than the old Layers and Objects sections.
+Both screenshots are original StencilCraft contributor artwork from the [Made in StencilCraft gallery](https://github.com/storytold/stencilcraft#made-in-stencilcraft), licensed MIT OR Apache-2.0 as documented in the project's [asset attribution](https://github.com/storytold/stencilcraft/blob/main/ASSETS.md). They show the original saved and reopened projects, not simulated interface images.

@@ -75,6 +75,8 @@ The binary is in `target/release/` under the repository directory. Run it from t
 
 Use the same installation method when updating.
 
+For a source build, open the existing checkout. On a clean `main` branch, run `git pull --ff-only` and then `cargo build --release --locked -p stencilcraft -p stencilcraft-cli`. This refreshes both binaries in `target/release/`. If you copied a binary elsewhere, replace that copy too.
+
 - **ArtCraft Launcher**: notifies you when a new build is out and updates StencilCraft in place.
 - **macOS app, `.deb`, `.rpm`, Arch package**: install the newer package over the existing one.
 - **AppImage, Flatpak, tarball, portable zip**: download the new build and replace the old one.

@@ -107,7 +107,7 @@ Before sharing your native project or a visual preview, check:
 Try applying the same techniques to a geometric badge, botanical illustration or personalized label. Changing the palette and repeating different shapes can produce a completely different design with the same tools.
 
 :::note[Check the passes before cutting]
-Both sample files put all their objects in the first operation. The other three colour names are empty passes. For a multi-colour job, assign the shapes to the intended operations and check each pass before making the design. For a single-operation example, try the [botanical stencil](/apps/stencilcraft/getting-started/#open-the-botanical-stencil).
+Both sample files put all their objects in the first operation. The other three colour names are empty passes. For a multi-colour job, expand the first row in **Operations** and drag each member row onto its intended operation without holding any keys. Holding **Shift** adds a second membership. Check both rows to avoid running a shape twice. For a single-operation example, try the [botanical stencil](/apps/stencilcraft/getting-started/#open-the-botanical-stencil).
 :::
 
 ## Image credits

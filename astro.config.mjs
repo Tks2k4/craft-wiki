@@ -13,6 +13,7 @@ const apps = [
 
 export default defineConfig({
   site: 'https://craft.wiki',
+  redirects: { '/apps/wordcraft/zotero/': '/apps/wordcraft/citations/' },
   integrations: [starlight({
     title: 'Craft Wiki',
     // Starlight's default, /favicon.svg, isn't in public/, so every page linked a missing icon.

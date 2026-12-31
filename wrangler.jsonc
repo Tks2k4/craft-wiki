@@ -7,7 +7,9 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "craft-wiki-media" }],
   "vars": {
+    "MEDIA_URL": "https://media.craft.wiki",
     "DISCORD_CLIENT_ID": "1568360917090181254",
     "DISCORD_GUILD_ID": "1359579021108842617",
     "DISCORD_ROLE_ID": "1559142504920653834"

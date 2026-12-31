@@ -1,10 +1,15 @@
-// Serves the static wiki and adds two things under /api/:
+import { storePicture } from './media.mjs';
+
+// Serves the static wiki and adds three things under /api/:
 //   /api/auth             Discord sign-in for the editor. A member of the guild
 //                         who holds the editor role gets a short session.
 //   /api/github/...       The editor's GitHub API. Sessions use the GitHub App
 //                         installation token (or legacy server GITHUB_TOKEN),
 //                         limited to wiki content. GitHub tokens from contributors
 //                         pass straight through.
+//   /api/media            Picture uploads to the media bucket, for the same sessions,
+//                         for GitHub tokens with write access to the repository, and
+//                         for the repository's own GitHub Actions workflows.
 
 const SESSION_PREFIX = 'cw1.';
 const SESSION_SECONDS = 8 * 60 * 60;
@@ -444,12 +449,67 @@ const proxyGithub = async (request, url, env) => {
   return forward(request, target, serverToken);
 };
 
+const ACTIONS_ISSUER = 'https://token.actions.githubusercontent.com';
+
+// Whether a token is a GitHub Actions identity token that a workflow of the wiki's repository asked for.
+// GitHub gives none to pull requests from forks.
+const isWikiWorkflow = async (token, now = Date.now()) => {
+  const [head, body, signature, ...rest] = token.split('.');
+  let header, claims, signed;
+  try {
+    [header, claims] = [head, body].map((part) => JSON.parse(new TextDecoder().decode(fromBase64url(part))));
+    signed = fromBase64url(signature);
+  } catch {
+    return false;
+  }
+  if (rest.length || header?.alg !== 'RS256') return false;
+  if (claims?.iss !== ACTIONS_ISSUER || claims.aud !== 'https://craft.wiki' || claims.repository !== REPO) return false;
+  if (!(claims.exp * 1000 > now)) return false;
+  const response = await fetch(`${ACTIONS_ISSUER}/.well-known/jwks`);
+  if (!response.ok) throw new Error(`GitHub's signing keys answered ${response.status}`);
+  const jwk = (await response.json()).keys.find(({ kid }) => kid === header.kid);
+  if (!jwk) return false;
+  const algorithm = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' };
+  const key = await crypto.subtle.importKey('jwk', { kty: jwk.kty, n: jwk.n, e: jwk.e }, algorithm, false, ['verify']);
+  return crypto.subtle.verify(algorithm, key, signed, encoder.encode(`${head}.${body}`));
+};
+
+// Whether a session, a workflow or the owner of a GitHub token may upload. Throws when GitHub gives no
+// clear answer.
+const mayUpload = async (token, env) => {
+  if (token.startsWith(SESSION_PREFIX)) return Boolean(await readSession(token, env.SESSION_SECRET));
+  // GitHub's access tokens start with a prefix such as ghp_, and an identity token with its JSON header.
+  if (token.startsWith('eyJ')) return isWikiWorkflow(token);
+  const response = await fetch(`https://api.github.com/repos/${REPO}`, {
+    headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'craft-wiki-editor' },
+  });
+  if ([401, 403, 404].includes(response.status)) return false;
+  if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
+  return (await response.json()).permissions?.push === true;
+};
+
+const uploadPicture = async (request, url, env) => {
+  if (request.method !== 'POST') return json({ message: 'Method not allowed' }, 405);
+  if (!env.MEDIA) return json({ message: 'Picture uploads are not configured' }, 503);
+  const token = request.headers.get('Authorization')?.replace(/^(token|bearer)\s+/i, '');
+  if (!token) return json({ message: 'Sign in to upload pictures' }, 401);
+  try {
+    if (!(await mayUpload(token, env))) return json({ message: 'Your sign-in has expired or cannot upload pictures' }, 403);
+    const { status, body } = await storePicture(request, url, env);
+    return json(body, status);
+  } catch (error) {
+    console.error('Picture upload failed', error);
+    return json({ message: 'The picture could not be stored. Please try again.' }, 502);
+  }
+};
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/auth') return startSignIn(url, env);
     if (url.pathname === '/api/auth/callback') return finishSignIn(request, url, env);
     if (url.pathname.startsWith('/api/github/')) return proxyGithub(request, url, env);
+    if (url.pathname === '/api/media') return uploadPicture(request, url, env);
     return env.ASSETS.fetch(request);
   },
 };

@@ -24,7 +24,7 @@ src/routeData.mjs             Sets app pages' previous and next links from the s
 src/components/               Custom header, sidebar, page title, and theme
 src/styles/custom.css         Wiki theme and layout
 public/assets/apps/           App icons used by the site
-public/assets/uploads/        Images uploaded through the editor, when present
+public/assets/uploads/        Pictures that are not in the media bucket
 public/edit/index.html        Editor sign-in guidance
 public/admin/index.html       Sveltia CMS entry point
 public/admin/config.yml       GitHub backend and app collections
@@ -79,13 +79,43 @@ description: Getting started with PhotoCraft.
 Write the guide here.
 ```
 
-Use Markdown headings, links, lists, images, and code blocks for the content. Images uploaded through the editor are committed under `public/assets/uploads/` and served from `/assets/uploads/`. The existing app icons live under `public/assets/apps/`.
+Use Markdown headings, links, lists, images, and code blocks for the content. Pictures belong in the media bucket; see [Pictures](#pictures). The existing app icons live under `public/assets/apps/`.
 
 Starlight uses the `docsLoader()` and `docsSchema()` in `src/content.config.ts` to load and validate content. A malformed frontmatter field or unsupported schema value can fail the build. Check the Astro build output when adding metadata or MDX components.
 
 The FontCraft icon is the original project artwork from [FontCraft’s 256 px icon](https://github.com/storytold/fontcraft/blob/e79716c44316fc7d86aa5e9fb37d5970b200bafd/assets/app-icon/hicolor/256x256/apps/ai.storyteller.fontcraft.png), used under the [MIT license](public/assets/apps/fontcraft-LICENSE-MIT.txt).
 
 The NoteCraft icon is the project's 128 px koala icon as published in [craft-launcher-assets](https://github.com/storytold/craft-launcher-assets/blob/8e0b1115f85f0116ad5d02f8ffc30f8c0f1325c7/app-icons/ATTRIBUTION.md), used under the [MIT license](public/assets/apps/notecraft-LICENSE-MIT.txt) AlienTech Software granted for it.
+
+### Pictures
+
+Pictures live in the `craft-wiki-media` R2 bucket and are served from `https://media.craft.wiki/<app>/<name>-<hash>.<ext>`. Only the address goes into a page. The hash comes from the picture's content, so a picture taken again gets a new address and the old one keeps working. WebP, PNG, JPEG and AVIF files up to 10 MB are accepted. There are three ways to add one:
+
+- **In the editor**, drop or paste pictures into the page's text. The editor still commits a picture under `public/assets/uploads/` when it is added with the toolbar's image button or as a card picture, or dropped together with a file of another type, such as GIF or SVG.
+- **On [craft.wiki/upload](https://craft.wiki/upload/)**, choose the app, drop the pictures and copy the Markdown lines. The page uses your editor sign-in.
+- **From a checkout**, put the files in `public/assets/uploads/<app>/`, use them in the pages as `/assets/uploads/<app>/<file>`, and run `npm run media -- public/assets/uploads/<app>/<file>`, or name the folder instead of a file. The command uploads the pictures that pages show, writes their addresses into the pages and removes the files. Name the files with the letters a to z, digits, spaces, `-`, `_` and `.`, starting with a letter or digit. The command lists every file it leaves in place, with the reason. For pictures taken again under the name they were uploaded with, add `--replace` before the path: the new address takes the place of the old one, provided the pages show only one of the app's pictures with that name and none of them uses the file's path. The command uses `CRAFT_WIKI_TOKEN` or the GitHub CLI's token, and in GitHub Actions the workflow's identity token.
+
+Uploading needs the Discord editor role, or a GitHub token of someone with write access to this repository. An uploaded picture is public at once, even if the page is never saved.
+
+#### Pictures in a pull request
+
+You can also commit pictures under `public/assets/uploads/<app>/`, use them in the pages by that path, and open a pull request, from a branch here or from a fork. The editor does this on its own for people who cannot upload, but puts pictures from the page's text directly in `public/assets/uploads/`.
+
+The pictures stay in the pull request while you work on it, and the check **Pictures are uploaded** fails until they are moved. When the pull request is ready to merge:
+
+1. Someone with write access comments `/upload-pictures` on it. `.github/workflows/media.yml` then uploads the pictures, writes their addresses into the pages and commits the result to the pull request's branch. A comment on the pull request says when that is done.
+2. They merge it with a squash merge, which keeps the files out of the history of `main`.
+
+If someone pushes more pictures afterwards, comment again. Pull the workflow's commit before you push.
+
+- A pull request from a fork needs no comment, and the check passes for it: GitHub does not let the workflow commit to a fork. Its pictures are merged with it, and the workflow then uploads them and commits their addresses to `main`. The same happens to any other picture that reaches `main`, such as one the editor committed because the upload failed. If that job (**Upload merged pictures**) fails, the pictures stay in the repository and the pages keep working; run `npm run media -- --replace <paths>` on `main` to move them.
+- If an upload fails, for example because a file is over 10 MB, the pull request does not change.
+- The log lists each picture that has to stay, with the reason.
+- A picture that was already on `main` when the branch started goes back to that version instead of being removed, because other pages may show it.
+- GitHub holds the other workflows for the new commit until someone with write access clicks **Approve workflows to run**.
+- The workflow runs the scripts of `main`, never those of the pull request.
+
+An app's main picture (`hero` in `src/data/appVisuals.mjs`) stays in the repository, because the build draws it into the Discord previews. Pictures already under `public/assets/uploads/` keep working.
 
 ### Taking screenshots
 
@@ -113,7 +143,7 @@ The custom sidebar lists every page in an app's folder. `src/lib/appSidebar.mjs`
 
 To nest a page under another page of the same app, set `parent` to that page's file name without `.md`. For example, VectorCraft's task guides set `parent: workflows`. The sidebar lists these pages under the parent's link, sorted the same way, and expands the list on the parent and on each of its pages. A parent must be a page without a `parent` of its own; the build stops when `parent` names any other page. The previous and next links at the foot of an app page follow the same order: `src/routeData.mjs` sets them from the custom sidebar unless the page sets `prev` or `next` in its frontmatter. The `guides` list in `src/data/apps.mjs` gives the order of the five shared pages when they have no `sidebar.order`.
 
-A page can also carry five optional category fields: `type` (`overview`, `guide`, `reference` or `troubleshooting`), `category`, `subcategory`, `cover` (an image path under `/assets/uploads/<app>/`) and `summary` (one short sentence). Pages under Workflows that share a `category` are grouped under a collapsible heading in the sidebar, in the order of `categoryOrder` in `src/data/pageCategories.mjs`; a category that is not in that list comes after the listed ones. A category heading links to its landing page when one exists. The landing page is not generated: create it at `src/content/docs/apps/<app>/workflows/<slug>.mdx`, import `src/components/WikiCategoryGrid.astro` in it (copy the import line from an existing landing page such as `apps/vectorcraft/workflows/color.mdx`), and render `<WikiCategoryGrid app="<app>" category="<Category>" />`. The grid shows a card per page with its cover, title, summary and type, grouped by subcategory. A category with no pages yet shows a short note instead of an empty grid. The Workflows page renders the grid for every category with `parent="workflows"`. An app whose pages carry no `category` keeps the plain sidebar list.
+A page can also carry five optional category fields: `type` (`overview`, `guide`, `reference` or `troubleshooting`), `category`, `subcategory`, `cover` (an image under `https://media.craft.wiki/<app>/` or `/assets/uploads/<app>/`) and `summary` (one short sentence). Pages under Workflows that share a `category` are grouped under a collapsible heading in the sidebar, in the order of `categoryOrder` in `src/data/pageCategories.mjs`; a category that is not in that list comes after the listed ones. A category heading links to its landing page when one exists. The landing page is not generated: create it at `src/content/docs/apps/<app>/workflows/<slug>.mdx`, import `src/components/WikiCategoryGrid.astro` in it (copy the import line from an existing landing page such as `apps/vectorcraft/workflows/color.mdx`), and render `<WikiCategoryGrid app="<app>" category="<Category>" />`. The grid shows a card per page with its cover, title, summary and type, grouped by subcategory. A category with no pages yet shows a short note instead of an empty grid. The Workflows page renders the grid for every category with `parent="workflows"`. An app whose pages carry no `category` keeps the plain sidebar list.
 
 ## Visual editor
 
@@ -130,6 +160,7 @@ The CMS hardcodes its sign-in labels and offers no option to rename them, so `sc
 1. `/api/auth` signs the person in with Discord and checks the role in `DISCORD_ROLE_ID`. It issues a signed session that lasts 8 hours, so someone who loses the role keeps access until it expires. Discord may finish in a new tab, for example after handing off to its desktop app, so the page then saves the session itself and opens `/admin/`.
 2. `/api/github/` is the editor's GitHub API. Sessions use an installation token from the Craft Wiki GitHub App (or legacy `GITHUB_TOKEN`), which never reaches the browser. They can read the repository and can commit only to `src/content/docs/apps/` and `public/assets/uploads/` on `main`. Each commit body names the Discord user, because the commit itself belongs to the GitHub App (`Craft Wiki[bot]`).
 3. GitHub tokens from maintainers and contributors pass through this route unchanged and are not stored.
+4. `/api/media` stores a picture in the bucket bound as `MEDIA` ([`worker/media.mjs`](worker/media.mjs)). It accepts the same sessions, GitHub tokens of people with write access to this repository, and identity tokens of this repository's GitHub Actions workflows. It never overwrites or deletes a picture. Preview builds have no bucket, so uploads there answer 503 and the editor commits the picture instead.
 
 The Discord application is ArtCraft FredBot. Its OAuth2 settings need the redirect `https://craft.wiki/api/auth/callback`. The bot itself does not need to run. The IDs are in `wrangler.jsonc`, and these Worker secrets are set in Cloudflare, never in this repository:
 

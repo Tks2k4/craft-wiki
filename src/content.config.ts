@@ -17,8 +17,8 @@ export const collections = {
         category: z.string().optional(),
         // A smaller group inside the category, shown in category grids.
         subcategory: z.string().optional(),
-        // The card picture: an image under /assets/uploads/<app>/.
-        cover: z.string().regex(/^\/assets\/uploads\/[a-z0-9-]+\/[^/]+\.(webp|png|jpe?g|avif)$/, 'cover must be an image path under /assets/uploads/<app>/').optional(),
+        // The card picture: an image under /assets/uploads/<app>/ or on media.craft.wiki.
+        cover: z.string().regex(/^(https:\/\/media\.craft\.wiki|\/assets\/uploads)\/[a-z0-9-]+\/[^/]+\.(webp|png|jpe?g|avif)$/, 'cover must be an image under /assets/uploads/<app>/ or https://media.craft.wiki/<app>/').optional(),
         // One line for the card. Cards use the description when the page has no summary.
         summary: z.string().optional(),
       }),

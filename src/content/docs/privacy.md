@@ -3,7 +3,7 @@ title: Privacy policy
 description: What information Craft Wiki collects and how it is used.
 ---
 
-_Last updated: November 7, 2026_
+_Last updated: December 31, 2026_
 
 This policy explains what information craft.wiki ("the wiki") handles. ArtCraft ("we", "us") runs the wiki and is responsible for this information. Contact: [hello@storyteller.ai](mailto:hello@storyteller.ai).
 
@@ -21,13 +21,15 @@ Only editors sign in. Readers never need to.
 
 We do not store this information in a database. It is placed in a signed session token, kept in your browser's local storage, which expires after 8 hours. During sign-in, a cookie called `cw_auth_state` is set for up to 10 minutes to protect against forged sign-in requests. It is strictly necessary and is removed once sign-in finishes.
 
-**GitHub sign-in.** If you sign in with a GitHub access token instead, it is kept in your browser's local storage and passed to GitHub when you save changes. We do not store it.
+**GitHub sign-in.** If you sign in with a GitHub access token instead, it is kept in your browser's local storage and passed to GitHub when you save changes or upload a picture. We do not store it.
 
 You can sign out, or clear the site's data in your browser, at any time.
 
 ## Edit history is public
 
 The wiki's content lives in a public GitHub repository. When you save a change, its record includes your name: your Discord display name and username for Discord sign-in, or your GitHub account for GitHub sign-in. This history is public, and is kept to show who wrote what, as the content license requires. Ask us if you need your name removed from a past edit, and we will do what we reasonably can. Removing content from Git history is not always possible.
+
+Pictures you upload are public as soon as the upload finishes, even if you never save the page. We do not store your name or account with them.
 
 GitHub's handling of your data is covered by the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Discord's is covered by the [Discord Privacy Policy](https://discord.com/privacy).
 

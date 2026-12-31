@@ -1,0 +1,96 @@
+---
+// Uploads pictures for people who write pages outside the editor, and gives them the Markdown lines.
+import { allApps, sharedGuides } from '../data/apps.mjs';
+
+const apps = [...allApps, ...sharedGuides].sort((a, b) => a[1].localeCompare(b[1]));
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Upload pictures to Craft Wiki</title>
+</head>
+<body>
+  <main>
+    <nav><a href="/">← Craft Wiki</a></nav>
+    <h1>Upload pictures</h1>
+    <p id="signed-out" hidden>Uploads use your editor sign-in. <a href="/admin/">Sign in to the editor</a>, then come back to this page.</p>
+    <form id="form" hidden>
+      <label>App <select id="app">{apps.map(([slug, name]) => <option value={slug}>{name}</option>)}</select></label>
+      <label id="drop">Drop pictures here, or choose them (WebP, PNG, JPEG or AVIF, up to 10 MB each)
+        <input id="files" type="file" accept=".webp,.png,.jpg,.jpeg,.avif" multiple>
+      </label>
+    </form>
+    <p id="status" role="status"></p>
+    <section id="result" hidden>
+      <label>Markdown for your page. Replace the text in brackets with a description of each picture.
+        <textarea id="lines" rows="8" readonly></textarea>
+      </label>
+      <button id="copy" type="button">Copy</button>
+    </section>
+  </main>
+</body>
+</html>
+
+<script is:inline type="module">
+  import { editorToken, uploadPicture } from '/admin/media.js';
+
+  const $ = (id) => document.getElementById(id);
+  const zone = $('drop');
+  const showSignIn = () => {
+    const signedIn = Boolean(editorToken());
+    $('form').hidden = !signedIn;
+    $('signed-out').hidden = signedIn;
+  };
+  showSignIn();
+  // The sign-in happens in the editor, usually in another tab.
+  addEventListener('storage', showSignIn);
+  addEventListener('pageshow', showSignIn);
+
+  const upload = async (files) => {
+    const failed = [];
+    for (const [index, file] of files.entries()) {
+      $('status').textContent = `Uploading ${index + 1} of ${files.length}…`;
+      try {
+        const { markdown } = await uploadPicture($('app').value, file);
+        $('lines').value += `${markdown}\n`;
+        $('result').hidden = false;
+      } catch (error) {
+        failed.push(`${file.name}: ${error.message}`);
+      }
+    }
+    $('status').textContent = [`Uploaded ${files.length - failed.length} of ${files.length}.`, ...failed].join('\n');
+  };
+
+  $('files').addEventListener('change', async ({ target }) => {
+    await upload([...target.files]);
+    target.value = '';
+  });
+  zone.addEventListener('dragover', (event) => event.preventDefault());
+  zone.addEventListener('drop', (event) => {
+    event.preventDefault();
+    upload([...event.dataTransfer.files]);
+  });
+  $('copy').addEventListener('click', async () => {
+    await navigator.clipboard.writeText($('lines').value);
+    $('status').textContent = 'Copied.';
+  });
+</script>
+
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #111217; color: #f4f3f0; font: 16px/1.65 system-ui, sans-serif; }
+  main { max-width: 48rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  h1 { margin: 2.5rem 0 1rem; font-size: 2.5rem; line-height: 1.1; letter-spacing: -.04em; }
+  a { color: #b9cbff; }
+  label { display: block; margin-bottom: 1.25rem; color: #c4c5ce; }
+  select, textarea, button { font: inherit; padding: .5rem .75rem; border: 1px solid #343641; border-radius: .4rem; background: #1a1b22; color: inherit; }
+  textarea { display: block; width: 100%; margin-top: .5rem; font: .85rem/1.6 ui-monospace, monospace; }
+  button { background: #b9cbff; color: #111217; font-weight: 650; cursor: pointer; }
+  #drop { padding: 2.5rem 1.5rem; border: 2px dashed #343641; border-radius: .75rem; text-align: center; }
+  #drop input { display: block; margin: 1rem auto 0; max-width: 100%; }
+  #status { white-space: pre-line; }
+</style>

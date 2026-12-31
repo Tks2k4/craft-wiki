@@ -1,0 +1,149 @@
+name: Pictures
+
+# A pull request may hold pictures while people work on it, and `check` fails as long as it does. When it is
+# ready to merge, someone with write access comments /upload-pictures. `upload` then moves the pictures to
+# the media bucket and commits their addresses to the pull request's branch.
+#
+# GitHub lets a workflow commit only to this repository, not to a fork. So a fork's pictures are merged
+# with it, and `merged` then moves whatever pictures a push brought to main, the editor's among them.
+on:
+  pull_request:
+    paths: [public/assets/uploads/**]
+  issue_comment:
+    types: [created]
+  push:
+    branches: [main]
+    paths: [public/assets/uploads/**]
+
+permissions: {}
+
+jobs:
+  check:
+    name: Pictures are uploaded
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - run: scripts/pr-pictures.sh check "$NUMBER"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+
+  access:
+    name: Check the commenter
+    if: >-
+      github.event_name == 'issue_comment' && github.event.issue.pull_request &&
+      github.event.issue.state == 'open' && startsWith(github.event.comment.body, '/upload-pictures')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      allowed: ${{ steps.access.outputs.allowed }}
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@v2.24.1
+        with:
+          egress-policy: audit
+      - id: access
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BODY: ${{ github.event.comment.body }}
+          COMMENTER: ${{ github.event.comment.user.login }}
+        run: |
+          [[ "$BODY" =~ ^/upload-pictures[[:space:]]*$ ]] || exit 0
+          access=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$COMMENTER/permission" --jq .permission)
+          case "$access" in
+            admin | write) echo "allowed=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::notice::Uploading needs write access to this repository" ;;
+          esac
+
+  upload:
+    name: Upload pictures
+    needs: access
+    if: needs.access.outputs.allowed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    concurrency:
+      group: upload-pictures-${{ github.event.issue.number }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMBER: ${{ github.event.issue.number }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@v2.24.1
+        with:
+          egress-policy: audit
+      # The default branch, never the pull request's: see scripts/pr-pictures.sh.
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - id: move
+        run: scripts/pr-pictures.sh upload "$NUMBER"
+      - name: Report a failure
+        if: failure() && steps.move.outcome == 'failure'
+        run: gh pr comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "The pictures could not be moved. The reason is in the [log]($RUN_URL)."
+
+  merged:
+    name: Upload merged pictures
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@v2.24.1
+        with:
+          egress-policy: audit
+      # Keeps the token, which the push below needs. Everything here is already on main.
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # Two trees are compared, so one commit of history is enough, and no list is cut short.
+          git fetch --quiet --depth 1 origin "$BEFORE"
+          mapfile -d '' -t pictures < <(git diff --name-only --no-renames --diff-filter=d -z "$BEFORE" HEAD -- public/assets/uploads)
+          [ ${#pictures[@]} -gt 0 ] || exit 0
+          # File names may come from a fork, so workflow commands are off while media.mjs prints them.
+          token=$(uuidgen)
+          status=0
+          echo "::stop-commands::$token"
+          node scripts/media.mjs --replace "${pictures[@]}" || status=$?
+          echo "::$token::"
+          [ "$status" -eq 0 ]
+          git add --all
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --quiet --message 'Move pictures to media.craft.wiki'
+          # shortcut: fails when a newer commit changed the same lines, and the pictures then stay in Git; retry if that happens in practice
+          git pull --quiet --rebase
+          git push --quiet

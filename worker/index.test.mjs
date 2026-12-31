@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { pictureType } from './media.mjs';
 import worker, {
   checkGraphql,
   createGitHubAppJwt,
@@ -196,4 +197,121 @@ test('GitHub App JWT generation and installation token caching', async (t) => {
     ['https://api.github.com/repos/storytold/craft-wiki', 'token ghs_cached_test_token'],
   ]);
   resetTokenCache();
+});
+
+const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 1, 2, 3]);
+const mediaEnv = () => {
+  const stored = new Map();
+  const put = async (key, bytes, options) => (stored.has(key) ? null : stored.set(key, { bytes, ...options }));
+  return { ...env, MEDIA: { put }, MEDIA_URL: 'https://media.craft.wiki', stored };
+};
+const post = (query, token, body = png) =>
+  new Request(`https://craft.wiki/api/media?${query}`, { method: 'POST', headers: token ? { Authorization: `token ${token}` } : {}, body });
+
+test('a session uploads a picture and gets the same address for the same content', async () => {
+  const media = mediaEnv();
+  const token = await createSession(session, 'secret');
+  const send = async (body) => (await worker.fetch(post('app=photocraft&name=Layers%20Panel.PNG', token, body), media)).json();
+  const first = await send(png);
+  assert.match(first.url, /^https:\/\/media\.craft\.wiki\/photocraft\/layers-panel-[0-9a-f]{12}\.png$/);
+  assert.equal(first.markdown, `![layers panel](${first.url})`);
+  assert.equal((await send(png)).url, first.url);
+  assert.notEqual((await send(new Uint8Array([...png, 4]))).url, first.url);
+  assert.equal(media.stored.size, 2);
+  const [{ httpMetadata }] = media.stored.values();
+  assert.equal(httpMetadata.contentType, 'image/png');
+});
+
+test('uploads are refused without a right, a bucket or a picture', async () => {
+  const media = mediaEnv();
+  const token = await createSession(session, 'secret');
+  const expired = await createSession(session, 'secret', 0);
+  const good = 'app=photocraft&name=a.png';
+  const bytes = (text) => new TextEncoder().encode(text);
+  const cases = [
+    [post(good), media, 401],
+    [post(good, expired), media, 403],
+    [post(good, token), env, 503],
+    [new Request('https://craft.wiki/api/media'), media, 405],
+    [post('app=../x&name=a.png', token), media, 400],
+    [post('name=a.png', token), media, 400],
+    [post(good, token, bytes('<svg xmlns="http://www.w3.org/2000/svg"/>')), media, 415],
+    [post(good, token, bytes('')), media, 415],
+    [post(good, token, new Uint8Array(10 * 1024 * 1024 + 1)), media, 413],
+  ];
+  for (const [upload, target, status] of cases) assert.equal((await worker.fetch(upload, target)).status, status, `${upload.url} ${status}`);
+  assert.equal(media.stored.size, 0);
+});
+
+test('a GitHub token uploads only with write access to the wiki', async (t) => {
+  let reply = () => Response.json({ permissions: { push: true } });
+  t.mock.method(globalThis, 'fetch', async () => reply());
+  t.mock.method(console, 'error', () => {});
+  const media = mediaEnv();
+  const send = async (target = media) => (await worker.fetch(post('app=photocraft&name=a.png', 'ghp_x'), target)).status;
+  assert.equal(await send(), 200);
+  assert.equal(await send({ ...media, MEDIA: { put: async () => { throw new Error('R2 is down'); } } }), 502);
+  const answers = [
+    [() => Response.json({ permissions: { push: false } }), 403],
+    [() => Response.json({}), 403],
+    [() => Response.json({}, { status: 401 }), 403],
+    [() => Response.json({}, { status: 500 }), 502],
+    [() => new Response('<html>'), 502],
+    [() => { throw new TypeError('network'); }, 502],
+  ];
+  for (const [answer, status] of answers) {
+    reply = answer;
+    assert.equal(await send(), status, String(answer));
+  }
+});
+
+test('a GitHub Actions identity token uploads only when it is signed for a workflow of the wiki', async (t) => {
+  const algorithm = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]) };
+  const [github, stranger] = await Promise.all([1, 2].map(() => crypto.subtle.generateKey(algorithm, true, ['sign', 'verify'])));
+  const jwk = { ...(await crypto.subtle.exportKey('jwk', github.publicKey)), kid: 'k1' };
+  const encode = (value) => Buffer.from(value).toString('base64url');
+  const identity = async (claims = {}, { header = {}, key = github.privateKey } = {}) => {
+    const valid = { iss: 'https://token.actions.githubusercontent.com', aud: 'https://craft.wiki', repository: 'storytold/craft-wiki', exp: Date.now() / 1000 + 60 };
+    const text = [{ alg: 'RS256', kid: 'k1', ...header }, { ...valid, ...claims }].map((part) => encode(JSON.stringify(part))).join('.');
+    return `${text}.${encode(new Uint8Array(await crypto.subtle.sign(algorithm, key, new TextEncoder().encode(text))))}`;
+  };
+  let reply = () => Response.json({ keys: [{ ...jwk, kid: 'k0', n: 'AQAB' }, jwk] });
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    assert.equal(url, 'https://token.actions.githubusercontent.com/.well-known/jwks');
+    return reply();
+  });
+  t.mock.method(console, 'error', () => {});
+  const media = mediaEnv();
+  const send = async (token) => (await worker.fetch(post('app=photocraft&name=a.png', token), media)).status;
+  const good = await identity();
+  const [head, , signature] = good.split('.');
+  const refused = {
+    fork: await identity({ repository: 'someone/craft-wiki' }),
+    'other audience': await identity({ aud: 'https://github.com/storytold' }),
+    'other issuer': await identity({ iss: 'https://example.com' }),
+    expired: await identity({ exp: Date.now() / 1000 - 1 }),
+    'no expiry': await identity({ exp: undefined }),
+    'other key': await identity({}, { key: stranger.privateKey }),
+    'unknown key id': await identity({}, { header: { kid: 'k2' } }),
+    'other algorithm': await identity({}, { header: { alg: 'none' } }),
+    'changed claims': [head, (await identity({ actor: 'x' })).split('.')[1], signature].join('.'),
+    'no signature': good.split('.').slice(0, 2).join('.'),
+    'extra part': `${good}.x`,
+    'not JSON': 'eyJ.eyJ.eyJ',
+    'not base64': 'eyJ!.b.c',
+    'null parts': `eyJ9.${encode('null')}.${signature}`,
+  };
+  for (const [name, token] of Object.entries(refused)) assert.equal(await send(token), 403, name);
+  assert.equal(media.stored.size, 0);
+  assert.equal(await send(good), 200);
+  reply = () => new Response('', { status: 500 });
+  assert.equal(await send(good), 502);
+});
+
+test('an AVIF picture is known by its main or a compatible brand', () => {
+  const file = (length, brands) => new Uint8Array([0, 0, 0, length, ...new TextEncoder().encode(`ftyp${brands}`), 1, 2, 3, 4]);
+  assert.equal(pictureType(file(16, 'avif\0\0\0\0')), 'avif');
+  assert.equal(pictureType(file(24, 'mif1\0\0\0\0miafavif')), 'avif');
+  assert.equal(pictureType(file(20, 'mif1\0\0\0\0heicavif')), null);
+  assert.equal(pictureType(file(0, 'avif')), null);
 });
